@@ -12,25 +12,32 @@ A super simple FastAPI application that allows students to view and sign up for 
 1. Install the dependencies:
 
    ```
-   pip install fastapi uvicorn
+   pip install -r requirements.txt
    ```
 
-2. Run the application:
+2. Make sure MongoDB is running locally on port `27017`.
+
+3. Run the application from the repository root:
 
    ```
-   python app.py
+   uvicorn src.app:app --reload
    ```
 
-3. Open your browser and go to:
+4. Open your browser and go to:
    - API documentation: http://localhost:8000/docs
    - Alternative documentation: http://localhost:8000/redoc
+   - Application: http://localhost:8000/
 
 ## API Endpoints
 
 | Method | Endpoint                                                          | Description                                                         |
 | ------ | ----------------------------------------------------------------- | ------------------------------------------------------------------- |
-| GET    | `/activities`                                                     | Get all activities with their details and current participant count |
-| POST   | `/activities/{activity_name}/signup?email=student@mergington.edu` | Sign up for an activity                                             |
+| GET    | `/activities`                                                     | Get all activities, with optional day and time filters              |
+| GET    | `/activities/days`                                                | Get the available activity days                                     |
+| POST   | `/activities/{activity_name}/signup`                              | Sign up a student (requires teacher authentication)                 |
+| POST   | `/activities/{activity_name}/unregister`                          | Unregister a student (requires teacher authentication)              |
+| POST   | `/auth/login`                                                     | Authenticate a teacher                                              |
+| GET    | `/auth/check-session`                                             | Validate a stored teacher username                                  |
 
 ## Data Model
 
@@ -47,4 +54,5 @@ The application uses a simple data model with meaningful identifiers:
    - Name
    - Grade level
 
-All data is stored in memory, which means data will be reset when the server restarts.
+Activities and teacher accounts are stored in MongoDB. The database is initialized with
+sample data when the collections are empty.

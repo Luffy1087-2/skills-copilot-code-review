@@ -1,2 +1,6 @@
+#!/bin/bash
+
+set -e
+
 # Start MongoDB Development DB
-./.devcontainer/startMongoDB.sh
+bash ./.devcontainer/startMongoDB.sh
